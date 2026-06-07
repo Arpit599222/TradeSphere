@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-error-container: #450a0a;
+  --color-tertiary-container: #0c4a6e;
+  --color-primary: #0066ff;
+  --color-on-secondary-container: #f4f4f5;
+  --color-on-secondary-fixed-variant: #0066ff;
+  --color-surface: #0a0a0a;
+  --color-inverse-primary: #3b82f6;
+  --color-on-tertiary-fixed-variant: #0284c7;
+  --color-on-tertiary: #ffffff;
+  --color-surface-container: #111111;
+  --color-on-surface: #ffffff;
+  --color-error: #ef4444;
+  --color-on-tertiary-container: #e0f2fe;
+  --color-surface-variant: #18181b;
+  --color-background: #000000;
+  --color-on-primary: #ffffff;
+  --color-surface-container-lowest: #050505;
+  --color-on-primary-container: #dbeafe;
+  --color-outline: #27272a;
+  --color-primary-fixed-dim: #0066ff;
+  --color-primary-container: #1e3a8a;
+  --color-on-primary-fixed-variant: #1d4ed8;
+  --color-secondary-fixed: #27272a;
+  --color-surface-tint: #0066ff;
+  --color-on-secondary: #ffffff;
+  --color-surface-container-low: #0e0e0e;
+  --color-surface-bright: #1c1c1e;
+  --color-inverse-on-surface: #0a0a0a;
+  --color-secondary: #18181b;
+  --color-surface-container-high: #1c1c1f;
+  --color-on-surface-variant: #a1a1aa;
+  --color-on-background: #ffffff;
+  --color-secondary-fixed-dim: #27272a;
+  --color-tertiary-fixed: #e0f2fe;
+  --color-surface-container-highest: #27272a;
+  --color-tertiary: #00b4d8;
+  --color-on-error: #ffffff;
+  --color-tertiary-fixed-dim: #00b4d8;
+  --color-on-tertiary-fixed: #0c4a6e;
+  --color-primary-fixed: #dbeafe;
+  --color-on-primary-fixed: #1e3a8a;
+  --color-secondary-container: #27272a;
+  --color-inverse-surface: #ffffff;
+  --color-outline-variant: #3f3f46;
+  --color-surface-dim: #0a0a0a;
+  --color-on-secondary-fixed: #ffffff;
+  --color-on-error-container: #fee2e2;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Custom fonts mapped from standard theme config */
+  --font-headline-md: 'Inter', sans-serif;
+  --font-headline-xl: 'Inter', sans-serif;
+  --font-headline-lg: 'Inter', sans-serif;
+  --font-body-sm: 'Inter', sans-serif;
+  --font-label-md: 'JetBrains Mono', monospace;
+  --font-body-md: 'Inter', sans-serif;
+  --font-label-sm: 'JetBrains Mono', monospace;
+  --font-body-lg: 'Inter', sans-serif;
+  --font-headline-lg-mobile: 'Inter', sans-serif;
+
+  --spacing-lg: 24px;
+  --spacing-base: 4px;
+  --spacing-xl: 32px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 40px;
+  --spacing-gutter: 24px;
+
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+.glass-card {
+  background-color: #0a0a0a;
+  border: 1px solid #27272a;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, #ffffff, #a1a1aa);
+}
+
+/* Chart Area Mock */
+.chart-bg {
+  background: linear-gradient(180deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+  clip-path: polygon(0 40%, 10% 45%, 20% 30%, 30% 50%, 40% 35%, 50% 60%, 60% 40%, 70% 65%, 80% 50%, 90% 70%, 100% 45%, 100% 100%, 0 100%);
+}
+.chart-line {
+  background: #0066ff;
+  height: 2px;
+  clip-path: polygon(0 40%, 10% 45%, 20% 30%, 30% 50%, 40% 35%, 50% 60%, 60% 40%, 70% 65%, 80% 50%, 90% 70%, 100% 45%, 100% calc(45% + 2px), 90% calc(70% + 2px), 80% calc(50% + 2px), 70% calc(65% + 2px), 60% calc(40% + 2px), 50% calc(60% + 2px), 40% calc(35% + 2px), 30% calc(50% + 2px), 20% calc(30% + 2px), 10% calc(45% + 2px), 0 calc(40% + 2px));
+}
+
+/* Radial Gauge */
+.radial-progress {
+  transform: rotate(-90deg);
+}
+.radial-bg {
+  stroke: #27272a;
+}
+.radial-val {
+  stroke: #0066ff;
+  stroke-dasharray: 283; /* 2 * pi * r (45) */
+  stroke-dashoffset: calc(283 - (283 * 94) / 100);
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(1rem) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
